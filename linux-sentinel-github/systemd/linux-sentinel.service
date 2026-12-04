@@ -1,0 +1,26 @@
+[Unit]
+Description=LINUX SENTINEL Security Monitoring Agent
+After=network.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/linux-sentinel
+ExecStart=/opt/linux-sentinel/venv/bin/python /opt/linux-sentinel/sentinel.py
+Restart=on-failure
+RestartSec=5
+
+ProtectSystem=full
+ProtectHome=read-only
+PrivateTmp=false
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+NoNewPrivileges=true
+RestrictSUIDSGID=true
+
+ReadWritePaths=/var/log/linux-sentinel
+
+[Install]
+WantedBy=multi-user.target

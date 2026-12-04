@@ -1,0 +1,76 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1120">
+    <title>Secure Login | LINUX SENTINEL</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="login-page">
+    <main class="login-shell">
+        <section class="login-brand-panel">
+            <div class="login-logo"><span>LS</span></div>
+            <div class="eyebrow">HOST SECURITY MONITORING</div>
+            <h1>LINUX<br>SENTINEL<span>.</span></h1>
+            <p>Security visibility for your Linux infrastructure.</p>
+            <div class="login-feature">
+                <span>⬡</span>
+                <div><strong>Host Monitoring</strong><small>Process and system telemetry</small></div>
+            </div>
+            <div class="login-feature">
+                <span>⌁</span>
+                <div><strong>Threat Detection</strong><small>Behavior and malware events</small></div>
+            </div>
+            <div class="login-feature">
+                <span>▤</span>
+                <div><strong>Security Analytics</strong><small>Event analysis and threat scoring</small></div>
+            </div>
+        </section>
+
+        <section class="login-form-panel">
+            <div class="login-form-inner">
+                <div class="login-lock">▣</div>
+                <div class="eyebrow">SECURE ADMINISTRATOR ACCESS</div>
+                <h2>Welcome back</h2>
+                <p class="login-description">Sign in to access your security operations dashboard.</p>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endwith %}
+
+                <form method="post">
+                    <label for="password">Administrator password</label>
+                    <div class="password-wrap">
+                        <input id="password" name="password" type="password"
+                               required autofocus autocomplete="current-password"
+                               placeholder="Enter your password">
+                        <button type="button" id="toggle-password" aria-label="Show password">Show</button>
+                    </div>
+                    <button class="login-submit" type="submit">Sign in <span>→</span></button>
+                </form>
+
+                <div class="login-security-note">
+                    <span class="live-dot"></span>
+                    Protected administrator session
+                </div>
+            </div>
+        </section>
+    </main>
+    <script>
+        const toggle = document.getElementById("toggle-password");
+        const password = document.getElementById("password");
+        toggle.addEventListener("click", () => {
+            const show = password.type === "password";
+            password.type = show ? "text" : "password";
+            toggle.textContent = show ? "Hide" : "Show";
+            toggle.setAttribute("aria-label", show ? "Hide password" : "Show password");
+        });
+    </script>
+</body>
+</html>

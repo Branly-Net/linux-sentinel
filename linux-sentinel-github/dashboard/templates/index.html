@@ -1,0 +1,229 @@
+
+{% extends "base.html" %}
+{% block title %}SOC Overview | LINUX SENTINEL{% endblock %}
+
+{% block content %}
+
+<section class="page-section active" id="overview">
+    <div class="page-heading">
+        <div>
+            <div class="eyebrow">SECURITY OPERATIONS CENTER</div>
+            <h1>Security Overview</h1>
+            <p>Monitor security posture and system activity from one place.</p>
+        </div>
+        <button class="button-secondary" id="refresh" type="button">
+            ↻ Refresh data
+        </button>
+    </div>
+
+    <div class="overview-banner">
+        <div class="banner-icon">⬡</div>
+        <div class="banner-content">
+            <strong>LINUX SENTINEL is monitoring your host</strong>
+            <span>System telemetry and security events are collected from the Linux host.</span>
+        </div>
+        <div class="banner-state"><span class="live-dot"></span> Dashboard connected</div>
+    </div>
+
+    <div class="section-title">
+        <div>
+            <h2>System Metrics</h2>
+            <p>Current host resource utilization</p>
+        </div>
+        <span class="host-chip" id="hostname-chip">HOST: --</span>
+    </div>
+
+    <div class="metric-grid">
+        <article class="metric-card">
+            <div class="metric-top">
+                <span>CPU UTILIZATION</span><span class="metric-symbol cyan">◷</span>
+            </div>
+            <strong id="cpu">--%</strong>
+            <div class="progress-track"><i id="cpu-meter"></i></div>
+            <small>Processor usage</small>
+        </article>
+
+        <article class="metric-card">
+            <div class="metric-top">
+                <span>MEMORY UTILIZATION</span><span class="metric-symbol blue">▤</span>
+            </div>
+            <strong id="memory">--%</strong>
+            <div class="progress-track"><i id="memory-meter"></i></div>
+            <small id="memory-detail">--</small>
+        </article>
+
+        <article class="metric-card">
+            <div class="metric-top">
+                <span>DISK UTILIZATION</span><span class="metric-symbol purple">▰</span>
+            </div>
+            <strong id="disk">--%</strong>
+            <div class="progress-track"><i id="disk-meter"></i></div>
+            <small id="disk-detail">--</small>
+        </article>
+
+        <article class="metric-card">
+            <div class="metric-top">
+                <span>RUNNING PROCESSES</span><span class="metric-symbol green">⌘</span>
+            </div>
+            <strong id="process-count">--</strong>
+            <div class="metric-caption">Processes visible to dashboard</div>
+            <small>Live process snapshot</small>
+        </article>
+    </div>
+
+    <div class="content-grid">
+        <article class="soc-panel">
+            <div class="panel-heading">
+                <div><h3>Security Event Distribution</h3><p>Severity breakdown from recent event records</p></div>
+                <span class="panel-tag">RECENT EVENTS</span>
+            </div>
+            <div class="chart-container"><canvas id="event-chart"></canvas></div>
+        </article>
+
+        <article class="soc-panel">
+            <div class="panel-heading">
+                <div><h3>Host Information</h3><p>Linux host system details</p></div>
+                <span class="panel-icon">⌘</span>
+            </div>
+            <div class="host-details">
+                <div><span>Hostname</span><strong id="host-info">--</strong></div>
+                <div><span>System uptime</span><strong id="uptime">--</strong></div>
+                <div><span>Network sent</span><strong id="net-sent">--</strong></div>
+                <div><span>Network received</span><strong id="net-recv">--</strong></div>
+                <div><span>Event log status</span><strong id="log-status">Checking...</strong></div>
+            </div>
+        </article>
+    </div>
+
+    <article class="soc-panel section-gap">
+        <div class="panel-heading">
+            <div><h3>Recent Security Activity</h3><p>Latest records collected by LINUX SENTINEL</p></div>
+            <a href="#events" class="text-link" data-section-link="events">View all events →</a>
+        </div>
+        <div class="table-container">
+            <table>
+                <thead><tr><th>TIMESTAMP</th><th>EVENT TYPE</th><th>SEVERITY</th><th>DETAILS</th></tr></thead>
+                <tbody id="overview-events-body"><tr><td colspan="4">Loading events...</td></tr></tbody>
+            </table>
+        </div>
+    </article>
+</section>
+
+<section class="page-section" id="monitoring">
+    <div class="page-heading"><div><div class="eyebrow">SYSTEM TELEMETRY</div><h1>Live Monitoring</h1><p>Current resource usage of the Linux host.</p></div></div>
+    <div class="metric-grid">
+        <article class="metric-card"><span>CPU</span><strong id="monitor-cpu">--%</strong><div class="progress-track"><i id="monitor-cpu-meter"></i></div></article>
+        <article class="metric-card"><span>MEMORY</span><strong id="monitor-memory">--%</strong><div class="progress-track"><i id="monitor-memory-meter"></i></div><small id="monitor-memory-detail">--</small></article>
+        <article class="metric-card"><span>DISK</span><strong id="monitor-disk">--%</strong><div class="progress-track"><i id="monitor-disk-meter"></i></div><small id="monitor-disk-detail">--</small></article>
+        <article class="metric-card"><span>UPTIME</span><strong class="metric-text" id="monitor-uptime">--</strong><small>Since last boot</small></article>
+    </div>
+    <article class="soc-panel section-gap">
+        <div class="panel-heading"><div><h3>Network I/O</h3><p>Cumulative network traffic since boot</p></div></div>
+        <div class="network-stats">
+            <div><span>↑ Data sent</span><strong id="monitor-net-sent">--</strong></div>
+            <div><span>↓ Data received</span><strong id="monitor-net-recv">--</strong></div>
+        </div>
+        <p class="info-note">Network values are cumulative counters, not real-time bandwidth measurements.</p>
+    </article>
+</section>
+
+<section class="page-section" id="processes">
+    <div class="page-heading"><div><div class="eyebrow">HOST ACTIVITY</div><h1>Process Monitor</h1><p>Top processes sorted by CPU and memory usage.</p></div></div>
+    <article class="soc-panel">
+        <div class="table-toolbar"><div><h3>Running Processes</h3><p>Snapshot from psutil</p></div><input class="table-search" id="process-search" placeholder="Search process or user..."></div>
+        <div class="table-container">
+            <table>
+    		<thead>
+        		<tr>
+            		<th>PID</th>
+            		<th>PROCESS</th>
+            		<th>USER</th>
+            		<th>CPU</th>
+            		<th>MEMORY</th>
+            		<th>STATUS</th>
+            		<th>ACTION</th>
+        	</tr>
+    	</thead>
+    	<tbody id="processes-body">
+        	<tr><td colspan="7">Loading processes...</td></tr>
+    	</tbody>
+	</table>
+        </div>
+    </article>
+</section>
+
+<section class="page-section" id="threats">
+    <div class="page-heading"><div><div class="eyebrow">THREAT INTELLIGENCE</div><h1>Threat Detection</h1><p>Behavioral detections and threat scoring events.</p></div></div>
+    <div class="metric-grid three-metrics">
+        <article class="metric-card"><span>HIGH / CRITICAL EVENTS</span><strong id="threat-high-count">--</strong><small>Based on loaded event records</small></article>
+        <article class="metric-card"><span>MEDIUM EVENTS</span><strong id="threat-medium-count">--</strong><small>Based on loaded event records</small></article>
+        <article class="metric-card"><span>DETECTION EVENTS</span><strong id="threat-detection-count">--</strong><small>Behavior and malware event types</small></article>
+    </div>
+    <article class="soc-panel section-gap">
+        <div class="panel-heading"><div><h3>Threat Activity</h3><p>Events classified as suspicious or threat-related</p></div></div>
+        <div class="table-container"><table><thead><tr><th>TIMESTAMP</th><th>DETECTION</th><th>SEVERITY</th><th>DETAILS</th></tr></thead><tbody id="threats-body"><tr><td colspan="4">Loading threat events...</td></tr></tbody></table></div>
+    </article>
+</section>
+
+<section class="page-section" id="malware">
+    <div class="page-heading"><div><div class="eyebrow">MALWARE ANALYSIS</div><h1>Malware Scanner</h1><p>YARA and ClamAV scan activity recorded by the agent.</p></div></div>
+    <div class="metric-grid three-metrics">
+        <article class="metric-card"><span>YARA DETECTIONS</span><strong id="yara-count">--</strong><small>Recorded YARA detection events</small></article>
+        <article class="metric-card"><span>CLAMAV DETECTIONS</span><strong id="clamav-count">--</strong><small>Recorded ClamAV detection events</small></article>
+        <article class="metric-card"><span>SCAN EVENTS</span><strong id="scan-count">--</strong><small>Scan started / completed / errors</small></article>
+    </div>
+    <article class="soc-panel section-gap">
+        <div class="panel-heading"><div><h3>Malware Scan Activity</h3><p>Results derived from event log; this page does not start a scan.</p></div></div>
+        <div class="table-container"><table><thead><tr><th>TIMESTAMP</th><th>EVENT</th><th>SEVERITY</th><th>DETAILS</th></tr></thead><tbody id="malware-body"><tr><td colspan="4">Loading scan events...</td></tr></tbody></table></div>
+    </article>
+</section>
+
+<section class="page-section" id="events">
+    <div class="page-heading"><div><div class="eyebrow">AUDIT TRAIL</div><h1>Security Events</h1><p>Search and review event records from the host.</p></div><button class="button-secondary" id="refresh-events">↻ Refresh</button></div>
+    <article class="soc-panel">
+        <div class="table-toolbar">
+            <div><h3>Event Log</h3><p>Latest records from events.jsonl</p></div>
+            <div class="toolbar-actions">
+                <input class="table-search" id="event-search" placeholder="Search events...">
+                <select class="table-select" id="event-level-filter"><option value="">All severities</option><option>INFO</option><option>LOW</option><option>MEDIUM</option><option>HIGH</option><option>CRITICAL</option></select>
+            </div>
+        </div>
+        <div class="table-container"><table><thead><tr><th>TIMESTAMP</th><th>EVENT TYPE</th><th>SEVERITY</th><th>DETAILS</th></tr></thead><tbody id="events-body"><tr><td colspan="4">Loading events...</td></tr></tbody></table></div>
+    </article>
+</section>
+
+<section class="page-section" id="incidents">
+    <div class="page-heading"><div><div class="eyebrow">SECURITY INVESTIGATION</div><h1>Incident Reports</h1><p>Summary of high-priority events in the available event records.</p></div></div>
+    <article class="soc-panel">
+        <div class="panel-heading"><div><h3>Incident Candidates</h3><p>High and critical events for manual review; not confirmed incidents.</p></div></div>
+        <div class="table-container"><table><thead><tr><th>TIMESTAMP</th><th>EVENT</th><th>SEVERITY</th><th>DETAILS</th></tr></thead><tbody id="incidents-body"><tr><td colspan="4">Loading incident candidates...</td></tr></tbody></table></div>
+    </article>
+</section>
+
+<section class="page-section" id="health">
+    <div class="page-heading"><div><div class="eyebrow">SYSTEM STATUS</div><h1>Agent Health</h1><p>Dashboard connectivity and host telemetry availability.</p></div></div>
+    <div class="metric-grid">
+        <article class="metric-card"><span>DASHBOARD API</span><strong class="metric-text" id="health-api">Checking</strong><small>Authenticated overview endpoint</small></article>
+        <article class="metric-card"><span>EVENT LOG</span><strong class="metric-text" id="health-log">Checking</strong><small>Event log read status</small></article>
+        <article class="metric-card"><span>HOST</span><strong class="metric-text" id="health-host">--</strong><small>Reported hostname</small></article>
+        <article class="metric-card"><span>UPTIME</span><strong class="metric-text" id="health-uptime">--</strong><small>Host uptime</small></article>
+    </div>
+    <article class="soc-panel section-gap">
+        <div class="panel-heading"><div><h3>Health Information</h3><p>Values available through the dashboard API.</p></div></div>
+        <p class="info-note">This dashboard currently does not query systemd service state. Agent service status must be verified on the host using systemctl.</p>
+    </article>
+</section>
+
+<section class="page-section" id="settings">
+    <div class="page-heading"><div><div class="eyebrow">PREFERENCES</div><h1>Settings</h1><p>Dashboard information and interface preferences.</p></div></div>
+    <article class="soc-panel settings-card">
+        <h3>Dashboard Configuration</h3>
+        <div class="settings-row"><span>Dashboard mode</span><strong>Read-only monitoring</strong></div>
+        <div class="settings-row"><span>Data refresh interval</span><strong>5 seconds</strong></div>
+        <div class="settings-row"><span>Maximum event records</span><strong>100 displayed / 500 available</strong></div>
+        <div class="settings-row"><span>Host event source</span><strong>/var/log/linux-sentinel/events.jsonl</strong></div>
+        <p class="info-note">Security-sensitive configuration is managed on the Linux host, not through this page.</p>
+    </article>
+</section>
+
+{% endblock %}

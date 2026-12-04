@@ -1,0 +1,29 @@
+[Unit]
+Description=LINUX SENTINEL Security Dashboard
+After=network.target linux-sentinel.service
+Wants=linux-sentinel.service
+
+[Service]
+Type=simple
+User=sentinelweb
+Group=sentinelweb
+SupplementaryGroups=linux-sentinel
+WorkingDirectory=/opt/linux-sentinel/dashboard
+EnvironmentFile=/etc/linux-sentinel/dashboard.env
+ExecStart=/opt/linux-sentinel/venv/bin/python /opt/linux-sentinel/dashboard/app.py
+Restart=on-failure
+RestartSec=5
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+
+ReadOnlyPaths=/var/log/linux-sentinel
+ReadWritePaths=/var/lib/linux-sentinel-dashboard
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,18 @@
+[monitor]
+interval = 5
+consecutive_samples = 3
+
+[threshold]
+cpu_percent = 80
+memory_percent = 25
+
+system_cpu_percent = 90
+system_memory_percent = 90
+disk_percent = 90
+
+[logging]
+log_directory = /var/log/linux-sentinel
+
+[alert]
+cooldown = 60
+telemetry_interval = 60
