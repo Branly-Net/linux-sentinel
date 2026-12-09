@@ -1,12 +1,9 @@
 from response import ResponseEngine
 
-#Phase 5
 from threat import ThreatScorer
 
-#Phase 4
 from malware import MalwareScanner
 
-#Phase 3
 from behavior import BehaviorMonitor
 
 #!/usr/bin/env python3
@@ -66,7 +63,6 @@ TELEMETRY_INTERVAL = config.getint(
     "alert", "telemetry_interval", fallback=60
 )
 
-
 # ==========================================
 # VALIDATION
 # ==========================================
@@ -91,7 +87,6 @@ if not (0 < DISK_LIMIT <= 100):
 
 if COOLDOWN < 1 or TELEMETRY_INTERVAL < 1:
     raise ValueError("Invalid alert configuration")
-
 
 # ==========================================
 # LOGGING
@@ -119,7 +114,6 @@ if not logger.handlers:
 
 EVENT_FILE = os.path.join(LOG_DIR, "events.jsonl")
 
-
 # ==========================================
 # STATE
 # ==========================================
@@ -136,7 +130,6 @@ last_telemetry = 0
 previous_net = psutil.net_io_counters()
 previous_disk = psutil.disk_io_counters()
 previous_io_time = time.monotonic()
-
 
 # ==========================================
 # EVENT HANDLER
@@ -208,7 +201,6 @@ def check_anomaly(key, value, threshold, metadata=None):
 
     else:
         streaks[key] = 0
-
 
 # ==========================================
 # PROCESS MONITORING
@@ -314,7 +306,6 @@ def scan_processes():
                     del streaks[alert_key]
                     alert_history.pop(alert_key, None)
 
-
 # ==========================================
 # SYSTEM RESOURCE MONITORING
 # ==========================================
@@ -410,7 +401,6 @@ def scan_system():
         )
 
         last_telemetry = now
-
 
 # ==========================================
 # \MAIN
