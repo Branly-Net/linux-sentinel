@@ -93,16 +93,14 @@ clamscan --version
 
 ## 3. Clone the repository
 
-Replace `YOUR_USERNAME` with the GitHub account or organization that hosts this repository.
+This project requires you to put all the cloned repo inside /opt
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/linux-sentinel.git \
+git clone https://github.com/Branly-Net/linux_sentinel.git \
     /opt/linux-sentinel
 
 cd /opt/linux-sentinel
 ```
-
-If the repository is private, configure Git authentication before cloning.
 
 ## 4. Create the Python virtual environment
 
