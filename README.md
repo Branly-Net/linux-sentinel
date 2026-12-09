@@ -562,4 +562,4 @@ systemctl restart linux-sentinel-dashboard
 
 ## License
 
-Choose and add an open-source license before publishing or redistributing this repository. Until a license is added, do not assume that others have permission to reuse the code.
+Licensed under the MIT License
