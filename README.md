@@ -96,7 +96,7 @@ clamscan --version
 This project requires you to put all the cloned repo inside /opt
 
 ```bash
-git clone https://github.com/Branly-Net/linux_sentinel.git \
+git clone https://github.com/Branly-Net/linux-sentinel.git \
     /opt/linux-sentinel
 
 cd /opt/linux-sentinel
