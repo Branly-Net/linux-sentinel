@@ -323,7 +323,6 @@ chown root:root /etc/linux-sentinel/dashboard.env
 chmod 600 /etc/linux-sentinel/dashboard.env
 ```
 
-Do not commit this real environment file, passwords, or secret keys to Git.
 
 The dashboard requires `SENTINEL_DASHBOARD_PASSWORD`. A persistent `SENTINEL_DASHBOARD_SECRET` prevents session signing keys from changing unexpectedly after a restart.
 
