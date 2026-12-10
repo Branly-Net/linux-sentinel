@@ -56,7 +56,7 @@ Root privileges are required to install the agent and configure its system servi
 
 # Installation on a fresh Debian 13 system
 
-The following steps assume a fresh Debian 13 host and that this repository is available on GitHub.
+The following steps assume a fresh Debian 13 host.
 
 ## 1. Update Debian
 
